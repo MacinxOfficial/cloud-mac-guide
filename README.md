@@ -108,7 +108,7 @@ jobs:
         run: xcodebuild -scheme YourApp -destination 'generic/platform=iOS' build
 ```
 
-The full step-by-step article: **[How to set up your own macOS runner for GitHub Actions](https://dev.to/macinxofficial1/how-to-set-up-your-own-macos-runner-for-github-actions-step-by-step-3bnn)**
+The full step-by-step article: **[How to set up your own macOS runner for GitHub Actions](https://dev.to/macinx/how-to-set-up-your-own-macos-runner-for-github-actions-step-by-step-3bnn)**
 
 📊 Compare the cost with hosted macOS minutes: **[macOS CI cost calculator](https://macinx.com/tools/macos-ci-cost/)**
 
