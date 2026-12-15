@@ -155,7 +155,7 @@ No. Macinx is an independent service and is not affiliated with Apple Inc.
 - 💲 Pricing: [macinx.com/pricing](https://macinx.com/pricing/)
 - 🧭 How it works: [macinx.com/how-it-works](https://macinx.com/how-it-works/)
 - 📝 Blog: [macinx.com/blog](https://macinx.com/blog/)
-- ✍️ DEV: [dev.to/macinxofficial1](https://dev.to/macinxofficial1)
+- ✍️ DEV: [dev.to/macinx](https://dev.to/macinx)
 - 🐘 Mastodon: [@macinx@mastodon.social](https://mastodon.social/@macinx)
 - ✉️ Contact: [macinx.com/contact](https://macinx.com/contact/)
 
