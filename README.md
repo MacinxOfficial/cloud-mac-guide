@@ -145,7 +145,7 @@ Safety: don't run pull requests from forks on a persistent self-hosted Mac. Fork
 A real one. Each customer gets their own physical Mac mini or Mac Studio, never shared.
 
 **Can I use it from Windows or Linux?**
-Yes. Connect by SSH or with a VNC client for the full macOS desktop.
+Yes. Connect with DeskIn remote desktop, by SSH, or with Apple Screen Sharing / a VNC client for the full macOS desktop.
 
 **How do I pay?**
 With cryptocurrency (USDT, BTC, ETH and more) through NOWPayments. The full term is paid upfront.
