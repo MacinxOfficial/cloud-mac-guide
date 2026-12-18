@@ -128,6 +128,18 @@ Long agent sessions stop when a laptop sleeps. On a rented Mac they keep going.
    tmux attach -t agent
    ```
 
+   Use your own Mac first, GitHub-hosted as a fallback
+
+GitHub-hosted macOS runners have been short of capacity since November 2026, and jobs are often cancelled after 15 minutes in the queue. The example in examples/self-hosted-mac-with-hosted-fallback.yml checks whether one of your own self-hosted Macs is online and idle. If it is, the build runs there; if not, it falls back to macos-15 on GitHub.
+
+Setup:
+
+Register your Mac as a self-hosted runner (Settings → Actions → Runners → New self-hosted runner). It gets the labels self-hosted, macOS and ARM64.
+Create a fine-grained token with "Administration: read" on the repository and save it as the secret RUNNER_STATUS_TOKEN.
+Copy the workflow into .github/workflows/.
+
+Safety: don't run pull requests from forks on a persistent self-hosted Mac. Fork PRs can't read secrets, so with this workflow they fall back to the hosted runner automatically.
+
 ## FAQ
 
 **Is it a real Mac or a virtual machine?**
