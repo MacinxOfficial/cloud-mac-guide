@@ -1,0 +1,28 @@
+name: iOS build (own Mac first, hosted fallback)
+on: [push, pull_request]
+jobs:
+  pick-runner:
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+    steps:
+      - id: pick
+        env:
+          # Fine-grained token with repository "Administration: read"
+          GH_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+        run: |
+          online=$(gh api repos/${{ github.repository }}/actions/runners \
+            --jq '[.runners[] | select(.status=="online" and .busy==false and (.labels|map(.name)|index("macOS")))] | length' || echo 0)
+          if [ "${online:-0}" -gt 0 ]; then
+            echo 'runner=["self-hosted","macOS","ARM64"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'runner="macos-15"' >> "$GITHUB_OUTPUT"
+          fi
+  build:
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runner) }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      # add your build/test steps here
